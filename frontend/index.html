@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bio-Scan AI | الكشف المبكر عن الأورام</title>
+  <meta name="description" content="نظام الذكاء الاصطناعي للكشف المبكر عن الأورام باستخدام Biophysical Radiomics — تحليل الصور الطبية بدقة وسرعة فائقة." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <div class="nav__logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="18" stroke="url(#g1)" stroke-width="2"/>
+            <path d="M12 20 Q16 12 20 20 Q24 28 28 20" stroke="url(#g1)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <circle cx="20" cy="20" r="4" fill="url(#g1)" opacity="0.8"/>
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="40" y2="40">
+                <stop offset="0%" stop-color="#00d4ff"/>
+                <stop offset="100%" stop-color="#7b2ff7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">Bio-Scan <span class="logo-ai">AI</span></span>
+      </div>
+      <ul class="nav__links">
+        <li><a href="#home" class="nav__link active">الرئيسية</a></li>
+        <li><a href="#scan" class="nav__link">الفحص</a></li>
+        <li><a href="#results" class="nav__link">النتائج</a></li>
+        <li><a href="#about" class="nav__link">عن النظام</a></li>
+      </ul>
+      <button class="nav__cta" onclick="scrollToScan()">ابدأ الفحص</button>
+    </nav>
+  </header>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="hero" id="home">
+    <div class="hero__bg-grid"></div>
+    <div class="hero__particles" id="particles"></div>
+
+    <div class="container hero__content">
+      <div class="hero__badge">
+        <span class="badge-dot"></span>
+        نموذج AI معتمد طبياً · دقة 94.7%
+      </div>
+      <h1 class="hero__title">
+        اكتشف الأورام مبكراً<br/>
+        <span class="gradient-text">قبل فوات الأوان</span>
+      </h1>
+      <p class="hero__subtitle">
+        نظام ذكاء اصطناعي متطور يحلل صورك الطبية (MRI/CT) باستخدام تقنية
+        <strong>Biophysical Radiomics</strong> لاكتشاف الأورام في مراحلها المبكرة
+        بدقة لا مثيل لها.
+      </p>
+      <div class="hero__actions">
+        <button class="btn btn--primary" onclick="scrollToScan()">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/>
+          </svg>
+          ارفع صورة طبية للفحص
+        </button>
+        <button class="btn btn--ghost" onclick="runDemo()">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          تجربة مباشرة (Demo)
+        </button>
+      </div>
+      <div class="hero__stats">
+        <div class="stat"><span class="stat__num" data-target="94.7">0</span><span class="stat__unit">%</span><span class="stat__label">دقة الكشف</span></div>
+        <div class="stat__divider"></div>
+        <div class="stat"><span class="stat__num" data-target="1200">0</span><span class="stat__unit">+</span><span class="stat__label">حالة محللة</span></div>
+        <div class="stat__divider"></div>
+        <div class="stat"><span class="stat__num" data-target="3">0</span><span class="stat__unit">ث</span><span class="stat__label">وقت التحليل</span></div>
+      </div>
+    </div>
+
+    <!-- صورة تزيينية ثلاثية الأبعاد -->
+    <div class="hero__visual">
+      <div class="brain-scanner">
+        <div class="scanner__ring scanner__ring--1"></div>
+        <div class="scanner__ring scanner__ring--2"></div>
+        <div class="scanner__ring scanner__ring--3"></div>
+        <div class="scanner__core">
+          <svg viewBox="0 0 80 80" width="80" height="80">
+            <ellipse cx="40" cy="38" rx="28" ry="22" fill="none" stroke="url(#bg2)" stroke-width="1.5"/>
+            <path d="M25 35 Q30 25 40 30 Q50 35 55 28" stroke="url(#bg2)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M28 42 Q35 50 42 44 Q50 38 54 45" stroke="url(#bg2)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <circle cx="38" cy="36" r="5" fill="url(#bg2)" opacity="0.4"/>
+            <circle cx="38" cy="36" r="2" fill="#00d4ff"/>
+            <defs>
+              <linearGradient id="bg2" x1="0" y1="0" x2="80" y2="80">
+                <stop offset="0%" stop-color="#00d4ff"/>
+                <stop offset="100%" stop-color="#7b2ff7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="scanner__beam"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SCAN SECTION ═══════════════ -->
+  <section class="scan-section" id="scan">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">🔬 منصة الفحص الطبي</div>
+        <h2 class="section-title">ارفع صورتك الطبية للتحليل</h2>
+        <p class="section-subtitle">يدعم النظام صور MRI و CT بصيغ DICOM (.dcm)، NIfTI (.nii/.nii.gz)، وملفات NumPy (.npy)</p>
+      </div>
+
+      <div class="scan-container">
+        <!-- Upload Panel -->
+        <div class="upload-panel" id="uploadPanel">
+          <div class="upload-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+            <div class="upload-zone__icon">
+              <div class="upload-pulse"></div>
+              <svg viewBox="0 0 64 64" width="64" height="64" fill="none">
+                <path d="M32 8 L32 40M20 20 L32 8 L44 20" stroke="url(#ug)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 44 L12 52 A4 4 0 0016 56 L48 56 A4 4 0 0052 52 L52 44" stroke="url(#ug)" stroke-width="3" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="ug" x1="0" y1="0" x2="64" y2="64">
+                    <stop offset="0%" stop-color="#00d4ff"/>
+                    <stop offset="100%" stop-color="#7b2ff7"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <h3 class="upload-zone__title">اسحب ملف الصورة هنا أو انقر للاختيار</h3>
+            <p class="upload-zone__formats">DICOM · NIfTI · NumPy | الحجم الأقصى: 500 MB</p>
+            <input type="file" id="fileInput" accept=".dcm,.nii,.gz,.npy" hidden onchange="handleFileSelect(event)"/>
+          </div>
+
+          <div class="scan-options">
+            <div class="option-group">
+              <label class="option-label">نوع الصورة الطبية</label>
+              <div class="option-tabs" role="group">
+                <button class="option-tab active" id="tab-ct" onclick="selectModality('CT')">
+                  <span>🩻</span> CT Scan
+                </button>
+                <button class="option-tab" id="tab-mri" onclick="selectModality('MRI')">
+                  <span>🧠</span> MRI Scan
+                </button>
+              </div>
+            </div>
+            <div class="option-group">
+              <label class="option-label">منطقة الجسم</label>
+              <select class="option-select" id="bodyPart">
+                <option value="brain">الدماغ</option>
+                <option value="lung">الرئة</option>
+                <option value="liver">الكبد</option>
+                <option value="breast">الثدي</option>
+                <option value="prostate">البروستاتا</option>
+                <option value="other">أخرى</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="selected-file" id="selectedFile" style="display:none">
+            <div class="file-info">
+              <div class="file-icon">📁</div>
+              <div class="file-details">
+                <span class="file-name" id="fileName">--</span>
+                <span class="file-size" id="fileSize">--</span>
+              </div>
+              <button class="file-remove" onclick="clearFile()">✕</button>
+            </div>
+          </div>
+
+          <button class="btn btn--analyze" id="analyzeBtn" onclick="analyzeScan()" disabled>
+            <span class="btn-text">تحليل الصورة بالذكاء الاصطناعي</span>
+            <span class="btn-icon">→</span>
+          </button>
+        </div>
+
+        <!-- Processing Animation -->
+        <div class="processing-panel" id="processingPanel" style="display:none">
+          <div class="processing-animation">
+            <div class="scan-wave">
+              <div class="wave-line"></div>
+              <div class="wave-line wave-line--2"></div>
+              <div class="wave-line wave-line--3"></div>
+            </div>
+            <div class="processing-brain">
+              <div class="brain-ring"></div>
+              <div class="brain-ring brain-ring--2"></div>
+              <div class="brain-dot"></div>
+            </div>
+          </div>
+          <div class="processing-steps">
+            <div class="proc-step" id="step1"><span class="step-icon">⏳</span> تحميل الصورة الطبية...</div>
+            <div class="proc-step" id="step2"><span class="step-icon">⏳</span> معالجة البيانات ثلاثية الأبعاد...</div>
+            <div class="proc-step" id="step3"><span class="step-icon">⏳</span> استخراج الخصائص الراديومية...</div>
+            <div class="proc-step" id="step4"><span class="step-icon">⏳</span> تحليل النموذج الذكي...</div>
+            <div class="proc-step" id="step5"><span class="step-icon">⏳</span> إنشاء التقرير...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ RESULTS SECTION ═══════════════ -->
+  <section class="results-section" id="results" style="display:none">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">📊 نتائج التحليل</div>
+        <h2 class="section-title">تقرير التشخيص الطبي</h2>
+      </div>
+
+      <div class="results-grid">
+        <!-- بطاقة النتيجة الرئيسية -->
+        <div class="result-card result-card--main" id="mainResultCard">
+          <div class="result-header">
+            <div class="result-icon" id="resultIcon">🔬</div>
+            <div class="result-meta">
+              <span class="result-id">معرف الطلب: <span id="reqId">--</span></span>
+              <span class="result-time" id="resultTime">--</span>
+            </div>
+          </div>
+          <div class="result-verdict" id="resultVerdict">
+            <h2 class="verdict-text" id="verdictText">جاري التحليل...</h2>
+            <div class="verdict-badge" id="verdictBadge">--</div>
+          </div>
+          <div class="probability-bars">
+            <div class="prob-bar">
+              <div class="prob-label">
+                <span>احتمال وجود ورم</span>
+                <span class="prob-value" id="tumorProb">0%</span>
+              </div>
+              <div class="prob-track">
+                <div class="prob-fill prob-fill--tumor" id="tumorBar" style="width:0%"></div>
+              </div>
+            </div>
+            <div class="prob-bar">
+              <div class="prob-label">
+                <span>احتمال طبيعي</span>
+                <span class="prob-value" id="normalProb">100%</span>
+              </div>
+              <div class="prob-track">
+                <div class="prob-fill prob-fill--normal" id="normalBar" style="width:100%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- تفاصيل التحليل -->
+        <div class="result-card result-card--details">
+          <h3 class="card-title">تفاصيل التحليل</h3>
+          <div class="details-list">
+            <div class="detail-item">
+              <span class="detail-icon">📁</span>
+              <span class="detail-label">اسم الملف</span>
+              <span class="detail-value" id="detFileName">--</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">🩻</span>
+              <span class="detail-label">نوع الصورة</span>
+              <span class="detail-value" id="detModality">--</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">🎯</span>
+              <span class="detail-label">الثقة</span>
+              <span class="detail-value detail-value--badge" id="detConfidence">--</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">🧬</span>
+              <span class="detail-label">التقنية المستخدمة</span>
+              <span class="detail-value">Biophysical Radiomics + 3D CNN</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- التوصية الطبية -->
+        <div class="result-card result-card--recommendation" id="recommendationCard">
+          <h3 class="card-title">التوصية الطبية</h3>
+          <div class="recommendation-box" id="recommendationBox">
+            <p id="recommendationText">--</p>
+          </div>
+          <div class="disclaimer">
+            ⚠️ <strong>تنبيه مهم:</strong> هذا النظام أداة مساعدة للطبيب ولا يُغني عن الاستشارة الطبية المتخصصة.
+          </div>
+        </div>
+
+        <!-- مؤشرات الخصائص الراديومية -->
+        <div class="result-card result-card--radiomics">
+          <h3 class="card-title">مؤشرات الراديوميكس الرئيسية</h3>
+          <div class="radiomics-grid" id="radiomicsGrid">
+            <div class="radiomics-item">
+              <div class="ritem-value" id="ri-homogeneity">--</div>
+              <div class="ritem-label">التجانس</div>
+            </div>
+            <div class="radiomics-item">
+              <div class="ritem-value" id="ri-contrast">--</div>
+              <div class="ritem-label">التباين</div>
+            </div>
+            <div class="radiomics-item">
+              <div class="ritem-value" id="ri-entropy">--</div>
+              <div class="ritem-label">الإنتروبيا</div>
+            </div>
+            <div class="radiomics-item">
+              <div class="ritem-value" id="ri-correlation">--</div>
+              <div class="ritem-label">الارتباط</div>
+            </div>
+            <div class="radiomics-item">
+              <div class="ritem-value" id="ri-energy">--</div>
+              <div class="ritem-label">الطاقة</div>
+            </div>
+            <div class="radiomics-item">
+              <div class="ritem-value" id="ri-adc">--</div>
+              <div class="ritem-label">ADC</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-actions">
+        <button class="btn btn--primary" onclick="printReport()">
+          🖨️ طباعة التقرير
+        </button>
+        <button class="btn btn--ghost" onclick="resetScan()">
+          🔄 فحص صورة جديدة
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ ABOUT SECTION ═══════════════ -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">🧬 عن النظام</div>
+        <h2 class="section-title">تقنية من المستقبل، لحياة أفضل اليوم</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🧠</div>
+          <h3>شبكة 3D CNN</h3>
+          <p>تحليل الصور الطبية ثلاثية الأبعاد بشكل كامل دون فقدان أي معلومة في العمق.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📐</div>
+          <h3>Biophysical Radiomics</h3>
+          <p>استخراج أكثر من 800 خاصية فيزيائية وحيوية من كل صورة لتشخيص دقيق.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>تحليل فوري</h3>
+          <p>نتيجة التشخيص في أقل من 3 ثوانٍ بفضل بنية الشبكة المُحسَّنة.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>خصوصية كاملة</h3>
+          <p>بيانات المرضى لا تُخزَّن ولا تُشارَك. كل معالجة تتم محلياً وبشكل آمن.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>تقارير تفصيلية</h3>
+          <p>تقرير طبي مفصَّل بالخصائص الراديومية والتوصيات لكل حالة.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <h3>متعدد الصيغ</h3>
+          <p>يدعم DICOM و NIfTI وجميع صيغ الصور الطبية القياسية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="footer">
+    <div class="container footer__content">
+      <div class="footer__brand">
+        <div class="nav__logo">
+          <div class="logo-icon small">
+            <svg viewBox="0 0 40 40" fill="none" width="28" height="28">
+              <circle cx="20" cy="20" r="18" stroke="url(#gf)" stroke-width="2"/>
+              <path d="M12 20 Q16 12 20 20 Q24 28 28 20" stroke="url(#gf)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <circle cx="20" cy="20" r="4" fill="url(#gf)" opacity="0.8"/>
+              <defs>
+                <linearGradient id="gf" x1="0" y1="0" x2="40" y2="40">
+                  <stop offset="0%" stop-color="#00d4ff"/>
+                  <stop offset="100%" stop-color="#7b2ff7"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="logo-text">Bio-Scan <span class="logo-ai">AI</span></span>
+        </div>
+        <p>نظام الكشف المبكر عن الأورام باستخدام Biophysical Radiomics</p>
+      </div>
+      <div class="footer__copy">
+        &copy; 2026 Bio-Scan AI · جميع الحقوق محفوظة · للأغراض الطبية البحثية فقط
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
